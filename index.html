@@ -1,0 +1,179 @@
+
+<div class="app" id="app">
+  <header class="header">
+    <button class="icon-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    <a class="logo" href="#" data-page="home">VTIZEN <span>AUDIO</span></a>
+    <div class="header-actions">
+      <button class="icon-btn" id="accountBtn" data-page="account" aria-label="Tài khoản">♙</button>
+      <button class="icon-btn" id="searchBtn" aria-label="Tìm kiếm">⌕</button>
+    </div>
+  </header>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <strong>VTIZEN AUDIO</strong>
+      <button class="icon-btn" id="closeMenu">×</button>
+    </div>
+    <button data-page="home">⌂　Trang chủ</button>
+    <button data-page="search">⌕　Tìm kiếm truyện</button>
+    <button data-page="hot">♨　Truyện hot</button>
+    <button data-page="new">✦　Truyện mới thêm</button>
+    <button data-page="favorite">♡　Thư viện yêu thích</button>
+    <button data-page="history">◷　Lịch sử đọc</button>
+    <button data-page="account">♙　Tài khoản</button>
+    <button data-page="settings">⚙　Cài đặt</button>
+    <button data-page="about">ⓘ　Giới thiệu</button>
+    <div class="drawer-account" id="drawerAccount">
+      <span>Chưa đăng nhập</span>
+      <button data-page="account">Đăng nhập / Đăng ký</button>
+    </div>
+  </aside>
+  <div class="shade" id="shade"></div>
+
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow">VTIZEN AUDIO</p>
+      <h1>Thế giới truyện<br><span>qua từng thanh âm.</span></h1>
+      <p>Khám phá câu chuyện của riêng bạn.</p>
+      <button class="gold-btn" data-page="search">Khám phá thư viện</button>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><p class="eyebrow">DISCOVER</p><h2>Khám phá</h2></div>
+        <button class="text-btn" data-page="search">Xem tất cả →</button>
+      </div>
+      <div id="homeStories" class="story-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Thư viện của bạn</h2></div>
+      <div class="quick-grid">
+        <button data-page="favorite">♡<span>Yêu thích</span></button>
+        <button data-page="history">◷<span>Lịch sử đọc</span></button>
+        <button data-page="settings">⚙<span>Cài đặt</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>© VTIZEN AUDIO · YOUR STORY, YOUR SOUND</footer>
+</div>
+
+<template id="searchTemplate">
+  <section class="page">
+    <button class="back-btn" data-page="home">← Trang chủ</button>
+    <p class="eyebrow">LIBRARY</p>
+    <h1>Tìm kiếm truyện</h1>
+    <input id="searchInput" class="field" placeholder="Tên truyện, tác giả, thể loại...">
+    <div class="filter-row" id="genreFilters">
+      <button class="filter active" data-genre="all">Tất cả</button>
+      <button class="filter" data-genre="Ngôn tình">Ngôn tình</button>
+      <button class="filter" data-genre="Đô thị">Đô thị</button>
+      <button class="filter" data-genre="Tiên hiệp">Tiên hiệp</button>
+      <button class="filter" data-genre="Huyền huyễn">Huyền huyễn</button>
+      <button class="filter" data-genre="Trọng sinh">Trọng sinh</button>
+      <button class="filter" data-genre="Trinh thám">Trinh thám</button>
+    </div>
+    <select id="sortSelect" class="field">
+      <option value="default">Sắp xếp mặc định</option>
+      <option value="new">Mới nhất</option>
+      <option value="favorite">Yêu thích nhiều</option>
+    </select>
+    <div id="searchResults" class="story-grid"></div>
+  </section>
+</template>
+
+<template id="detailTemplate">
+  <section class="page" id="detailPage">
+    <button class="back-btn" data-page="home">← Quay lại</button>
+    <div id="storyInfo"></div>
+    <section class="audio-section">
+      <p class="eyebrow">VTIZEN PLAYER</p>
+      <h2>Nghe truyện</h2>
+      <div class="player">
+        <div class="player-art">♫</div>
+        <div class="player-meta">
+          <strong id="audioTitle">Chưa có chương</strong>
+          <span id="audioStatus">Chưa có Audio</span>
+        </div>
+        <div class="progress-line">
+          <span id="currentTime">00:00</span>
+          <input type="range" id="progress" min="0" max="100" value="0">
+          <span id="duration">00:00</span>
+        </div>
+        <div class="player-controls">
+          <button id="prevChapter">|◀</button>
+          <button class="play-btn" id="playAudio">▶</button>
+          <button id="nextChapter">▶|</button>
+        </div>
+        <div class="audio-options">
+          <label>Tốc độ
+            <select id="speedSelect">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+            </select>
+          </label>
+          <label>Âm lượng
+            <input type="range" id="audioVolume" min="0" max="100" value="70">
+          </label>
+        </div>
+        <label class="auto-next">
+          <input type="checkbox" id="autoNext" checked>
+          Tự động chuyển chương
+        </label>
+      </div>
+      <h3>Danh sách chương</h3>
+      <div id="chapterList" class="chapter-list"></div>
+    </section>
+    <section class="comment-section">
+      <h2>Bình luận</h2>
+      <textarea id="commentInput" class="field" placeholder="Viết bình luận..."></textarea>
+      <button class="gold-btn" id="sendComment">Gửi bình luận</button>
+      <div id="commentList"></div>
+    </section>
+  </section>
+</template>
+
+<template id="settingsTemplate">
+  <section class="page">
+    <button class="back-btn" data-page="home">← Trang chủ</button>
+    <p class="eyebrow">PREFERENCES</p>
+    <h1>Cài đặt</h1>
+    <div class="settings-list">
+      <button class="setting-card" data-setting="appearance">
+        <span>◐</span><div><strong>Giao diện</strong><small>Sáng và tối</small></div><b>›</b>
+      </button>
+      <button class="setting-card" data-setting="reading">
+        <span>Aa</span><div><strong>Trải nghiệm đọc</strong><small>Cỡ chữ và khoảng cách dòng</small></div><b>›</b>
+      </button>
+      <button class="setting-card" data-setting="audio">
+        <span>♫</span><div><strong>Audio</strong><small>Tùy chọn trình phát</small></div><b>›</b>
+      </button>
+      <button class="setting-card" data-setting="accessibility">
+        <span>◎</span><div><strong>Trợ năng</strong><small>Chuyển động và hiển thị</small></div><b>›</b>
+      </button>
+      <button class="setting-card" data-setting="data">
+        <span>◷</span><div><strong>Lịch sử và dữ liệu</strong><small>Quản lý dữ liệu cá nhân</small></div><b>›</b>
+      </button>
+      <button class="setting-card" data-setting="about">
+        <span>ⓘ</span><div><strong>Thông tin ứng dụng</strong><small>Phiên bản và giới thiệu</small></div><b>›</b>
+      </button>
+    </div>
+    <div id="settingDetail"></div>
+  </section>
+</template>
+
+<template id="accountTemplate">
+  <section class="page account-page">
+    <button class="back-btn" data-page="home">← Trang chủ</button>
+    <p class="eyebrow">VTIZEN MEMBER</p>
+    <h1>Tài khoản</h1>
+    <div id="accountContent"></div>
+  </section>
+</template>
+
+<audio id="audioElement"></audio>
+<audio id="backgroundMusic" loop></audio>
